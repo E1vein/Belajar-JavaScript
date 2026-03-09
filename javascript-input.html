@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<title>Pilihan User</title>
+</head>
+
+<body>
+
+<h1>Program Pembelajaran JavaScript Dasar</h1>
+
+<button onclick="tampilkanInput()">Jalankan Program</button>
+
+<div id="formInput" style="display:none;">
+    <h4>Masukkan Data Anda</h4>
+
+    <label>Nama:</label><br>
+    <input type="text" id="nama"><br><br>
+
+    <label>Jumlah Pilihan:</label><br>
+    <input type="number" id="jumlah"><br><br>
+    
+    <button onclick="buatPilihan()">OK</button>
+</div>
+
+<div id="pilihan"></div>
+
+<script>
+function tampilkanInput(){
+    document.getElementById("formInput").style.display = "block";
+}
+function buatPilihan(){
+    let jumlah = document.getElementById("jumlah").value;
+    let div = document.getElementById("pilihan");
+
+    div.innerHTML = "";
+
+    for (let i = 1; i <= jumlah; i++) {
+    div.innerHTML += "Pilihan " + i + " : <input type='text'><br><br>";
+    }
+    div.innerHTML += "<button onclick='buatRadio()'>OK</button>";
+}
+
+</script>
+
+</body>
+</html>
