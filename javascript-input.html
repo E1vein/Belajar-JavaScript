@@ -13,16 +13,23 @@
 <div id="formInput" style="display:none;">
     <h4>Masukkan Data Anda</h4>
 
-    <label>Nama:</label><br>
+    <label>Nama:</label>
     <input type="text" id="nama"><br><br>
 
-    <label>Jumlah Pilihan:</label><br>
+    <label>Jumlah Pilihan:</label>
     <input type="number" id="jumlah"><br><br>
     
     <button onclick="buatPilihan()">OK</button>
 </div>
 
 <div id="pilihan"></div>
+<div id="radio"></div>
+<div id="emailSec" style="display:none;">
+    <label>Email:</label>
+    <input type="text" id="email">
+    <button onclick="tampilkan()">OK</button>
+</div>
+<div id="hasil"></div>
 
 <script>
 function tampilkanInput(){
@@ -35,11 +42,51 @@ function buatPilihan(){
     div.innerHTML = "";
 
     for (let i = 1; i <= jumlah; i++) {
-    div.innerHTML += "Pilihan " + i + " : <input type='text'><br><br>";
+    div.innerHTML += "Pilihan " + i + " : <input type='text' id='p"+i+"'><br><br>";
     }
     div.innerHTML += "<button onclick='buatRadio()'>OK</button>";
 }
+function buatRadio(){
+    let jumlah = document.getElementById("jumlah").value;
+    let div = document.getElementById("radio");
 
+    div.innerHTML= "<h4>Pilihan:</h4>";
+
+    pilihan=[];
+    for(let i=1;i<=jumlah;i++){
+        let text = document.getElementById("p"+i).value;
+        pilihan.push(text);
+
+        div.innerHTML += "<input type='radio' name='pilih' value='"+text+"'>";
+        div.innerHTML += text + "<br>";
+    }
+    div.innerHTML += "<br><button onclick='prosesPilihan()'>OK</button>";
+}
+function prosesPilihan(){
+
+    let pilih = document.querySelector("input[name='pilih']:checked");
+
+    if(!pilih){
+        alert("Silakan pilih salah satu!");
+        return;
+    }
+
+    pilihanUser = pilih.value;
+
+    document.getElementById("emailSec").style.display = "block";
+}
+
+function tampilkan(){
+
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+
+    let semuaPilihan = pilihan.join(", ");
+
+    document.getElementById("hasil").innerHTML =
+    "Hallo, nama saya <b>" + nama + "</b>, email <b>" + email + "</b>, saya mempunyai sejumlah "
+    + pilihan.length + " pilihan yaitu " + semuaPilihan + ", dan saya memilih <b>" + pilihanUser + "</b>.";
+}
 </script>
 
 </body>
