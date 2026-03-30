@@ -17,7 +17,7 @@
     <input type="text" id="nama"><br><br>
 
     <label>Jumlah Pilihan:</label><br>
-    <input type="number" id="jumlah"><br><br>
+    <input type="number" id="jumlah" min="1"><br><br>
     
     <button onclick="buatPilihan()">OK</button>
 </div>
@@ -32,12 +32,25 @@
 <div id="hasil"></div>
 
 <script>
+let pilihan = [];
+let pilihanUser = "";
+
 function tampilkanInput(){
     document.getElementById("formInput").style.display = "block";
 }
 function buatPilihan(){
+    let nama = document.getElementById("nama").value.trim();
     let jumlah = document.getElementById("jumlah").value;
     let div = document.getElementById("pilihan");
+    
+    if(nama === ""){
+        alert("Nama harus diisi!");
+        return;
+    }
+    if(jumlah === "" || jumlah <= 0){
+        alert("Jumlah pilihan harus lebih dari 0!");
+        return;
+    }
 
     div.innerHTML = "";
 
@@ -55,6 +68,12 @@ function buatRadio(){
     pilihan=[];
     for(let i=1;i<=jumlah;i++){
         let text = document.getElementById("p"+i).value;
+        
+        if(text === ""){
+            alert("Pilihan ke-" + i + " tidak boleh kosong!");
+            return;
+        }
+
         pilihan.push(text);
 
         div.innerHTML += "<input type='radio' name='pilih' value='"+text+"'>";
@@ -81,6 +100,18 @@ function tampilkan(){
     let nama = document.getElementById("nama").value;
     let email = document.getElementById("email").value;
 
+    if(email === ""){
+        alert("Email harus diisi!");
+        return;
+    }
+
+    let regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!regexEmail.test(email)){
+        alert("Format email tidak valid!");
+        return;
+    }
+    
     let semuaPilihan = pilihan.join(", ");
 
     document.getElementById("hasil").innerHTML =
